@@ -100,8 +100,8 @@ const journey = [
 const pricing = [
   {
     name: 'Starter',
-    price: '₹10,000',
-    desc: 'Perfect for local businesses and personal brands needing a clean online presence.',
+    price: 'Custom Quote',
+    desc: 'Perfect for local businesses & personal brands needing a clean online presence — quoted based on your pages and features.',
     features: [
       'Up to 5 pages',
       'Mobile-responsive design',
@@ -109,39 +109,39 @@ const pricing = [
       'Basic SEO setup',
       'Delivered in 7 days',
     ],
-    cta: 'Get Started',
+    cta: 'Get a Quote',
     highlight: false,
     color: 'from-purple-500 to-violet-400',
   },
   {
     name: 'Growth',
     price: '₹35,000',
-    desc: 'For startups and coaching institutes that need a high-converting, feature-rich website.',
+    desc: 'The sweet spot for coaching institutes & startups — a high-converting, feature-rich website that turns visitors into enquiries.',
     features: [
       'Up to 15 pages',
       'Custom animations & UI',
-      'Lead capture forms + email',
+      'Admissions & enquiry forms',
+      'WhatsApp integration',
       'Advanced SEO & performance',
       'CMS / admin panel',
       'Delivered in 14 days',
     ],
-    cta: 'Most Popular',
+    cta: 'Start with Growth',
     highlight: true,
     color: 'from-purple-500 to-pink-400',
   },
   {
-    name: 'Premium',
-    price: '₹90,000',
-    desc: 'Full-scale web products — e-commerce, SaaS dashboards, AI integrations.',
+    name: 'Custom',
+    price: "Let's Discuss",
+    desc: 'Full-scale web products — e-commerce, SaaS dashboards, AI integrations. Priced on features after a free consultation.',
     features: [
       'Unlimited pages',
       'Custom backend & database',
       'AI feature integration',
       'E-commerce / payment flow',
       'Priority support — 30 days',
-      'Delivered in 21 days',
     ],
-    cta: "Let's Talk",
+    cta: 'Discuss on WhatsApp',
     highlight: false,
     color: 'from-amber-500 to-orange-400',
   },
@@ -431,8 +431,8 @@ function Pricing() {
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           kicker="Transparent Pricing"
-          title="Simple, honest packages"
-          subtitle="No hidden costs. No scope creep. Pick a package, tell me your vision, and let's build."
+          title="Simple, honest pricing"
+          subtitle="No hidden costs. Most projects are quoted based on features — pick a plan or tell me what you need."
         />
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {pricing.map((plan, i) => (
@@ -487,7 +487,7 @@ function Pricing() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="text-center text-white/40 text-sm mt-8"
         >
-          All prices in INR. Custom requirements? <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-purple-300 hover:text-white transition-colors">Let's talk on WhatsApp.</a>
+          Most projects fall between <span className="text-white/70">₹10,000–₹90,000</span> — final quote depends on features. Custom requirements? <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-purple-300 hover:text-white transition-colors">Let's talk on WhatsApp.</a>
         </motion.p>
       </div>
     </section>
