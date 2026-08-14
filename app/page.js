@@ -97,51 +97,57 @@ const journey = [
   },
 ]
 
-const pricing = [
+const priceRanges = [
   {
-    name: 'Starter',
-    price: 'Custom Quote',
-    desc: 'Perfect for local businesses & personal brands needing a clean online presence — quoted based on your pages and features.',
-    features: [
-      'Up to 5 pages',
-      'Mobile-responsive design',
-      'WhatsApp / contact integration',
-      'Basic SEO setup',
-      'Delivered in 7 days',
+    range: '₹10k – ₹20k',
+    label: 'Local Business & Starter Sites',
+    desc: 'Clean, mobile-first websites for local businesses, shops, libraries and personal brands — everything you need to look professional online.',
+    includes: ['Up to 5 pages', 'Mobile-responsive design', 'WhatsApp / contact integration', 'Basic SEO setup', 'Delivered in 7 days'],
+    projects: [
+      { title: 'Vaishnavi Tyre', tag: 'Business Website', demo: 'https://vaisali-tyre.vercel.app' },
+      { title: 'Bakery Story', tag: 'Business Website', demo: 'https://yy-phi-bice.vercel.app' },
+      { title: 'Hare Krishna Library', tag: 'Study Library', demo: 'https://hare-krishna-peach.vercel.app' },
+      { title: 'Dreamz Mansion', tag: 'Banquet & Restaurant', demo: 'https://dreamz-eight.vercel.app' },
+      { title: 'Gift Town', tag: 'Party Store', demo: 'https://gift-town-nu.vercel.app' },
+      { title: 'Azam Khan', tag: 'Personal Brand', demo: 'https://azam-sir-website.vercel.app' },
+      { title: 'Nayeb Vault', tag: 'Fashion Storefront', demo: 'https://nayeb-vault.vercel.app' },
     ],
-    cta: 'Get a Quote',
     highlight: false,
     color: 'from-purple-500 to-violet-400',
   },
   {
-    name: 'Growth',
-    price: '₹35,000',
-    desc: 'The sweet spot for coaching institutes & startups — a high-converting, feature-rich website that turns visitors into enquiries.',
-    features: [
-      'Up to 15 pages',
-      'Custom animations & UI',
-      'Admissions & enquiry forms',
-      'WhatsApp integration',
-      'Advanced SEO & performance',
-      'CMS / admin panel',
-      'Delivered in 14 days',
+    range: '₹20k – ₹50k',
+    label: 'Coaching Institutes & Growing Businesses',
+    desc: 'High-converting websites with custom UI, enquiry forms, WhatsApp integration and CMS — built to turn visitors into admissions and enquiries.',
+    includes: ['Up to 15 pages', 'Custom animations & UI', 'Admissions & enquiry forms', 'WhatsApp integration', 'Advanced SEO & performance', 'CMS / admin panel', 'Delivered in 14 days'],
+    projects: [
+      { title: 'Adhyayan Classes', tag: 'Coaching Institute', demo: 'https://www.adhyayanclasses.in' },
+      { title: "Scholar's Den", tag: 'Coaching Institute', demo: 'https://adhyayan-fresh.vercel.app' },
+      { title: 'Synapse Institute', tag: 'Coaching Institute', demo: 'https://synapse-final-ten.vercel.app' },
+      { title: 'Hyper Stealth', tag: 'Tech Company', demo: 'https://hyper-stealth.vercel.app' },
     ],
-    cta: 'Start with Growth',
     highlight: true,
     color: 'from-purple-500 to-pink-400',
   },
   {
-    name: 'Custom',
-    price: "Let's Discuss",
-    desc: 'Full-scale web products — e-commerce, SaaS dashboards, AI integrations. Priced on features after a free consultation.',
-    features: [
-      'Unlimited pages',
-      'Custom backend & database',
-      'AI feature integration',
-      'E-commerce / payment flow',
-      'Priority support — 30 days',
+    range: '₹50k – ₹90k',
+    label: 'Platforms & Products',
+    desc: 'Full platforms with auth, databases and real-time features — built with modern stacks and scaled for real users.',
+    includes: ['Custom backend & database', 'User auth & roles', 'Real-time features', 'Scalable architecture', 'Priority support'],
+    projects: [
+      { title: 'Campus Connect', tag: 'Community Platform', demo: 'https://campus-connect-zeta-two.vercel.app' },
+      { title: 'Medi Queue', tag: 'Healthcare Platform', demo: 'https://mediqueue-alpha.vercel.app' },
+      { title: 'Orbit Guard 2', tag: 'Space Domain', demo: 'https://orbitguard2.vercel.app' },
     ],
-    cta: 'Discuss on WhatsApp',
+    highlight: false,
+    color: 'from-violet-500 to-fuchsia-400',
+  },
+  {
+    range: '₹1L – ₹3L',
+    label: 'Custom & Heavy Builds',
+    desc: 'E-commerce, SaaS dashboards, AI integrations and complex products — with dedicated planning and priority support. Priced after a free consultation.',
+    includes: ['Unlimited pages', 'E-commerce / payment flow', 'AI feature integration', 'Custom architecture & planning', 'Priority support — 30 days'],
+    projects: [],
     highlight: false,
     color: 'from-amber-500 to-orange-400',
   },
@@ -428,55 +434,75 @@ function Journey() {
 function Pricing() {
   return (
     <section id="pricing" className="relative py-32 px-6">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
-          kicker="Transparent Pricing"
-          title="Simple, honest pricing"
-          subtitle="No hidden costs. Most projects are quoted based on features — pick a plan or tell me what you need."
+          kicker="Projects & Pricing"
+          title="Every project, priced by range"
+          subtitle="Pick the range that fits your budget — every project I have built falls into one of these, and so will yours."
         />
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {pricing.map((plan, i) => (
+        <div className="space-y-8 max-w-5xl mx-auto">
+          {priceRanges.map((range, i) => (
             <motion.div
-              key={plan.name}
+              key={range.range}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              whileHover={{ y: -8 }}
-              className={`relative glass rounded-3xl p-8 overflow-hidden transition-all duration-500 flex flex-col ${plan.highlight ? 'border-purple-500/40' : ''}`}
+              transition={{ duration: 0.6, delay: (i % 2) * 0.1 }}
+              whileHover={{ y: -4 }}
+              className={`relative glass rounded-3xl p-8 md:p-10 overflow-hidden transition-all duration-500 ${range.highlight ? 'border-purple-500/40' : ''}`}
             >
-              {plan.highlight && (
+              {range.highlight && (
                 <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-purple-500 to-transparent" />
               )}
-              <div className={`absolute -top-20 -right-20 w-48 h-48 rounded-full bg-gradient-to-br ${plan.color} opacity-10 blur-[120px]`} />
-              {plan.highlight && (
-                <div className="inline-block px-3 py-1 rounded-full text-xs uppercase tracking-widest text-purple-300 mb-4 self-start"
-                  style={{ background: 'rgba(168,85,247,0.15)', border: '1px solid rgba(168,85,247,0.3)' }}
-                >
-                  Most Popular
+              <div className={`absolute -top-24 -right-24 w-56 h-56 rounded-full bg-gradient-to-br ${range.color} opacity-10 blur-[120px]`} />
+              <div className="relative flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5">
+                <div>
+                  <div className="text-sm uppercase tracking-widest text-white/40 mb-1">{range.label}</div>
+                  <div className="text-4xl font-semibold tracking-tight text-gradient">{range.range}</div>
+                </div>
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                  <Button
+                    className={`rounded-full h-11 px-6 font-medium text-white ${range.highlight
+                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 hover:opacity-90'
+                      : 'glass border border-white/15 hover:bg-white/10'
+                      }`}
+                  >
+                    <MessageCircle className="w-4 h-4 mr-2" /> Get a Quote
+                  </Button>
+                </a>
+              </div>
+              <p className="relative text-white/55 text-sm leading-relaxed mb-6 max-w-2xl">{range.desc}</p>
+              <div className="relative flex flex-wrap gap-2 mb-7">
+                {range.includes.map((f) => (
+                  <span key={f} className="inline-flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-full glass border border-white/10 text-white/70">
+                    <CheckCircle className="w-3.5 h-3.5 text-purple-400" /> {f}
+                  </span>
+                ))}
+              </div>
+              {range.projects.length > 0 && (
+                <div className="relative grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {range.projects.map((p) => (
+                    <a
+                      key={p.title}
+                      href={p.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group rounded-2xl p-4 border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] hover:border-white/25 transition-all duration-300"
+                    >
+                      <div className="text-[10px] uppercase tracking-widest text-purple-300/80 mb-1">{p.tag}</div>
+                      <div className="text-sm font-semibold tracking-tight group-hover:text-white transition-colors flex items-center justify-between gap-2">
+                        {p.title}
+                        <ExternalLink className="w-3.5 h-3.5 text-white/30 group-hover:text-purple-300 transition-colors flex-shrink-0" />
+                      </div>
+                    </a>
+                  ))}
                 </div>
               )}
-              <div className="text-sm uppercase tracking-widest text-white/40 mb-2">{plan.name}</div>
-              <div className="text-4xl font-semibold tracking-tight mb-3">{plan.price}</div>
-              <p className="text-white/55 text-sm leading-relaxed mb-6">{plan.desc}</p>
-              <ul className="space-y-3 mb-8 flex-1">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm text-white/75">
-                    <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-purple-400" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                <Button
-                  className={`w-full rounded-full h-11 font-medium text-white ${plan.highlight
-                    ? 'bg-gradient-to-r from-purple-500 to-pink-500 hover:opacity-90'
-                    : 'glass border border-white/15 hover:bg-white/10'
-                    }`}
-                >
-                  <MessageCircle className="w-4 h-4 mr-2" /> {plan.cta}
-                </Button>
-              </a>
+              {range.projects.length === 0 && (
+                <div className="relative rounded-2xl p-5 border border-dashed border-white/15 bg-white/[0.02] text-white/45 text-sm">
+                  Your project could be here — e-commerce, SaaS, AI — tell me what you are building.
+                </div>
+              )}
             </motion.div>
           ))}
         </div>
@@ -485,9 +511,9 @@ function Pricing() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center text-white/40 text-sm mt-8"
+          className="text-center text-white/40 text-sm mt-10"
         >
-          Most projects fall between <span className="text-white/70">₹10,000–₹90,000</span> — final quote depends on features. Custom requirements? <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-purple-300 hover:text-white transition-colors">Let's talk on WhatsApp.</a>
+          Not sure which range fits? <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-purple-300 hover:text-white transition-colors">Tell me about your project on WhatsApp</a> and I will quote you in a day.
         </motion.p>
       </div>
     </section>
