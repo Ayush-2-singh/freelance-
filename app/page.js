@@ -1,14 +1,12 @@
 'use client'
 import dynamic from 'next/dynamic'
-import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
 import {
   ArrowRight, Code2, Layout, Globe, Sparkles, Mail,
-  Github, ChevronDown, Zap, Rocket, ExternalLink,
-  Download, MessageCircle, CheckCircle,
+  ChevronDown, Rocket, ExternalLink,
+  MessageCircle, CheckCircle,
   Briefcase, Trophy
 } from 'lucide-react'
 
@@ -23,12 +21,19 @@ const services = [
 
 const projects = [
   {
+    title: 'Campus Connect',
+    tag: 'Community Platform',
+    img: '/projects/campus.webp',
+    desc: 'Community platform for Computer Science students across India — college feeds, hackathons & internships, notes, communities and karma streaks.',
+    tech: ['Next.js', 'Supabase', 'PostgreSQL'],
+    demo: 'https://campus-connect-zeta-two.vercel.app',
+  },
+  {
     title: 'Adhyayan Classes',
     tag: 'EdTech Platform',
     img: '/projects/adhyayan.webp',
     desc: 'Designed and developed a high-converting coaching institute website focused on lead generation, course discovery and student enquiries through WhatsApp and web forms.',
     tech: ['React', 'Node.js', 'OpenAI'],
-    github: '#',
     demo: 'https://www.adhyayanclasses.in',
   },
   {
@@ -37,7 +42,6 @@ const projects = [
     img: '/projects/mediqueue.webp',
     desc: 'Healthcare appointment and queue management platform helping clinics reduce waiting times and improve patient experience through real-time queue tracking.',
     tech: ['Next.js', 'Chart.js'],
-    github: 'https://github.com/Ayush-2-singh/mediqueue',
     demo: 'https://mediqueue-alpha.vercel.app',
   },
   {
@@ -46,7 +50,6 @@ const projects = [
     img: '/projects/bakery.webp',
     desc: 'Modern business website designed to showcase products, streamline customer enquiries and improve local visibility through SEO and mobile-first design.',
     tech: ['React', 'Supabase'],
-    github: 'https://github.com/Ayush-2-singh/bakery-demo',
     demo: 'https://yy-phi-bice.vercel.app',
   },
   {
@@ -55,7 +58,6 @@ const projects = [
     img: '/projects/nayeb.webp',
     desc: 'Fashion e-commerce storefront focused on product discovery, brand presentation and online sales.',
     tech: ['React Native', 'Firebase'],
-    github: 'https://github.com/Ayush-2-singh/nayeb-vault',
     demo: 'https://nayeb-vault.vercel.app/',
   },
 ]
@@ -362,16 +364,6 @@ function Projects() {
                   >
                     Live Demo <ExternalLink className="w-3 h-3" />
                   </a>
-                  {p.github && p.github !== '#' && (
-                    <a
-                      href={p.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium px-3.5 h-8 rounded-full glass border border-white/10 text-white/85 hover:bg-white/10 transition-colors"
-                    >
-                      <Github className="w-3 h-3" /> Code
-                    </a>
-                  )}
                 </div>
               </div>
               <div className="absolute top-4 right-4 w-9 h-9 rounded-full glass flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -503,27 +495,6 @@ function Pricing() {
 }
 
 function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', project: '' })
-  const [sent, setSent] = useState(false)
-  const [loading, setLoading] = useState(false)
-
-  const submit = async (e) => {
-    e.preventDefault()
-    setLoading(true)
-    try {
-      await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-      setSent(true)
-    } catch (err) {
-      setSent(true)
-    } finally {
-      setLoading(false)
-    }
-  }
-
   return (
     <section id="contact" className="relative py-32 px-6 overflow-hidden">
       <div className="max-w-4xl mx-auto relative">
@@ -556,7 +527,6 @@ function Contact() {
                 <MessageCircle className="w-5 h-5 mr-2" /> Chat on WhatsApp
               </Button>
             </a>
-            <p className="text-white/30 text-sm">or fill the form below</p>
             {/* Contact info cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 max-w-xl mx-auto text-left">
               {[
@@ -566,79 +536,21 @@ function Contact() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-2xl px-4 py-3.5"
+                  className="rounded-2xl px-4 py-3.5 min-w-0"
                   style={{ background: 'rgba(168,85,247,0.07)', border: '1px solid rgba(168,85,247,0.18)' }}
                 >
                   <div className="text-xs uppercase tracking-widest text-white/35 mb-1">{item.label}</div>
-                  <div className="text-sm text-white/80 font-medium leading-snug">{item.value}</div>
+                  <div className="text-sm text-white/80 font-medium leading-snug break-all">{item.value}</div>
                 </div>
               ))}
             </div>
           </div>
-          <AnimatePresence mode="wait">
-            {!sent ? (
-              <motion.form
-                key="form"
-                onSubmit={submit}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="space-y-4 max-w-xl mx-auto"
-              >
-                <div className="grid md:grid-cols-2 gap-4">
-                  <Input
-                    required
-                    placeholder="Your name"
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="bg-white/5 border-white/10 h-12 rounded-xl text-white placeholder:text-white/40"
-                  />
-                  <Input
-                    required
-                    type="email"
-                    placeholder="you@email.com"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="bg-white/5 border-white/10 h-12 rounded-xl text-white placeholder:text-white/40"
-                  />
-                </div>
-                <Textarea
-                  required
-                  placeholder="Tell me about your project..."
-                  rows={5}
-                  value={form.project}
-                  onChange={(e) => setForm({ ...form, project: e.target.value })}
-                  className="bg-white/5 border-white/10 rounded-xl text-white placeholder:text-white/40 resize-none"
-                />
-                <Button
-                  disabled={loading}
-                  type="submit"
-                  className="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-base font-medium shadow-[0_0_20px_rgba(59,130,246,0.5)]"
-                >
-                  {loading ? 'Sending...' : <> Get Free Consultation <Rocket className="w-4 h-4 ml-2" /></>}
-                </Button>
-                <p className="text-center text-xs text-white/40">
-                  Or email directly at{' '}
-                  <a className="text-purple-300 hover:text-white" href="mailto:ayushsinghtmd@gmail.com">
-                    ayushsinghtmd@gmail.com
-                  </a>
-                </p>
-              </motion.form>
-            ) : (
-              <motion.div
-                key="sent"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="text-center max-w-md mx-auto py-8"
-              >
-                <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center mb-5 glow-purple">
-                  <Zap className="w-8 h-8" />
-                </div>
-                <h3 className="text-2xl font-semibold mb-2">Message launched!</h3>
-                <p className="text-white/60">Thanks for reaching out — I will reply within 24 hours.</p>
-              </motion.div>
-            )}
-          </AnimatePresence>
+            <p className="text-center text-xs text-white/40 mt-8">
+              Or email directly at{' '}
+              <a className="text-purple-300 hover:text-white" href="mailto:ayushsinghtmd@gmail.com">
+                ayushsinghtmd@gmail.com
+              </a>
+            </p>
         </motion.div>
       </div>
     </section>
@@ -657,22 +569,6 @@ function Footer() {
          <span className="text-white/40 text-sm ml-2 hidden md:inline">· Ayush Singh · Lucknow, India</span>
         </div>
         <div className="flex items-center gap-3">
-          <a
-            href="https://github.com/ayush-2-singh"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 h-9 rounded-full glass border border-white/10 text-white/85 text-sm hover:bg-white/10 transition-colors"
-          >
-            <Github className="w-4 h-4" /> GitHub
-          </a>
-          <a
-            href="https://docs.google.com/document/d/17TY8fPIW8vcFfnjwfT5SuwIOuDCgQEa4/edit"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 h-9 rounded-full glass border border-white/10 text-white/85 text-sm hover:bg-white/10 transition-colors"
-          >
-            <Download className="w-4 h-4" /> Resume
-          </a>
           <a
             href="mailto:ayushsinghtmd@gmail.com"
             className="inline-flex items-center gap-2 px-4 h-9 rounded-full glass border border-white/10 text-white/85 text-sm hover:bg-white/10 transition-colors"
