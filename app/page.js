@@ -340,8 +340,15 @@ const projects = [
     tech: ["Python"],
     demo: "https://github.com/Ayush-2-singh/you-are-an-ai-job-application",
   },
+  {
+    title: 'Pal Dairy',
+    tag: 'Mithai & Cake Boutique',
+    img: '/projects/placeholder.jpg',
+    desc: 'Marketing site for a family sweet shop and bakery in Lucknow — sweets, cakes, hampers, menu and WhatsApp ordering.',
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind'],
+    demo: 'https://pal-dairy-eta.vercel.app',
+  },
 ]
-
 
 const journey = [
   {
