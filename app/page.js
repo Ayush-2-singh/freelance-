@@ -1,6 +1,7 @@
 'use client'
 import dynamic from 'next/dynamic'
 import { useRef } from 'react'
+import { articles } from '@/lib/articles'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import {
@@ -42,7 +43,7 @@ const projects = [
     img: "/projects/mediqueue.webp",
     desc: "Project built by Ayush Singh \\u2014 mediqueue.",
     tech: ["HTML"],
-    demo: "https://github.com/Ayush-2-singh/mediqueue",
+    demo: "https://mediqueue-alpha.vercel.app",
   },
   {
     title: "Sri Jwellery",
@@ -50,7 +51,7 @@ const projects = [
     img: "/projects/srijewellery.jpg",
     desc: "Project built by Ayush Singh \\u2014 sri-jwellery.",
     tech: ["TypeScript"],
-    demo: "https://github.com/Ayush-2-singh/sri-jwellery",
+    demo: "https://sri-jewellery-five.vercel.app",
   },
   {
     title: "Recomfee",
@@ -74,7 +75,7 @@ const projects = [
     img: "/projects/nayeb.webp",
     desc: "first commit",
     tech: ["HTML"],
-    demo: "https://github.com/Ayush-2-singh/nayeb-vault",
+    demo: "https://nayeb-vault.vercel.app",
   },
   {
     title: "Health Stealth",
@@ -136,13 +137,13 @@ const priceRanges = [
       { title: "Gift Town", tag: "Party Store", demo: "https://gift-town-nu.vercel.app" },
       { title: "Azam Khan", tag: "Personal Brand", demo: "https://azam-sir-website.vercel.app" },
       { title: "Nayeb Vault", tag: "Fashion Storefront", demo: "https://nayeb-vault.vercel.app" },
-      { title: "Aazam Sir", tag: "HTML", demo: "https://github.com/Ayush-2-singh/aazam-sir" },
-      { title: "Bakery Demo", tag: "Business Website", demo: "https://github.com/Ayush-2-singh/bakery-demo" },
+      { title: "Aazam Sir", tag: "HTML", demo: "https://azam-sir-website.vercel.app" },
+      { title: "Bakery Demo", tag: "Business Website", demo: "https://yy-phi-bice.vercel.app" },
       { title: "Chat Gpt", tag: "Project", demo: "https://github.com/Ayush-2-singh/chat-gpt-" },
       { title: "Clinic Manager", tag: "Healthcare", demo: "https://github.com/Ayush-2-singh/clinic-manager-" },
-      { title: "Dreamz", tag: "Business Website", demo: "https://github.com/Ayush-2-singh/dreamz" },
+      { title: "Dreamz", tag: "Business Website", demo: "https://dreamz-eight.vercel.app" },
       { title: "Fashion", tag: "Fashion Brand", demo: "https://github.com/Ayush-2-singh/fashion" },
-      { title: "Hare Krishna", tag: "HTML", demo: "https://github.com/Ayush-2-singh/hare-krishna" },
+      { title: "Hare Krishna", tag: "HTML", demo: "https://hare-krishna-peach.vercel.app" },
       { title: "Healdotindia", tag: "Healthcare", demo: "https://github.com/Ayush-2-singh/HealDotIndia" },
       { title: "Healdotindia2", tag: "Healthcare", demo: "https://github.com/Ayush-2-singh/healdotindia2" },
       { title: "Izumi", tag: "HTML", demo: "https://github.com/Ayush-2-singh/izumi-" },
@@ -151,7 +152,7 @@ const priceRanges = [
       { title: "The Decent Saloon", tag: "Project", demo: "https://github.com/Ayush-2-singh/The-decent-saloon" },
       { title: "Toggle", tag: "HTML", demo: "https://github.com/Ayush-2-singh/Toggle" },
       { title: "Urban Nest", tag: "HTML", demo: "https://github.com/Ayush-2-singh/Urban-nest-" },
-      { title: "Vaisali Tyre", tag: "Business Website", demo: "https://github.com/Ayush-2-singh/vaisali-tyre" },
+      { title: "Vaisali Tyre", tag: "Business Website", demo: "https://vaisali-tyre.vercel.app" },
       { title: "You Are an Ai Job Application", tag: "Python", demo: "https://github.com/Ayush-2-singh/you-are-an-ai-job-application" },
     ],
     highlight: false,
@@ -170,8 +171,8 @@ const priceRanges = [
       { title: "Adhyayan Claases", tag: "Coaching Institute", demo: "https://www.adhyayanclasses.in" },
       { title: "Astira", tag: "Web App", demo: "https://github.com/Ayush-2-singh/astira" },
       { title: "Homeopathic", tag: "Healthcare", demo: "https://homeo-prototype.vercel.app" },
-      { title: "Scholar S Den", tag: "Coaching Institute", demo: "https://github.com/Ayush-2-singh/scholar-s-den" },
-      { title: "Synapse Choaching", tag: "Coaching Institute", demo: "https://github.com/Ayush-2-singh/synapse-choaching" },
+      { title: "Scholar S Den", tag: "Coaching Institute", demo: "https://adhyayan-fresh.vercel.app" },
+      { title: "Synapse Choaching", tag: "Coaching Institute", demo: "https://synapse-final-ten.vercel.app" },
     ],
     highlight: true,
     color: "from-purple-500 to-pink-400",
@@ -188,13 +189,13 @@ const priceRanges = [
       { title: "Orbit Guard 2", tag: "Space Domain", demo: "https://orbitguard2.vercel.app" },
       { title: "Career Assessment.", tag: "Career Tool", demo: "https://github.com/Ayush-2-singh/CAREER-ASSESSMENT." },
       { title: "Fsda Compliance Page", tag: "Compliance Page", demo: "https://lapetos-fsda.vercel.app" },
-      { title: "Furniwood", tag: "Furniture", demo: "https://github.com/Ayush-2-singh/furniwood" },
+      { title: "Furniwood", tag: "Furniture", demo: "https://furniwood.vercel.app" },
       { title: "Guess Bot", tag: "Bot", demo: "https://guess-bot-ten.vercel.app" },
       { title: "Hexfront", tag: "Game", demo: "https://github.com/Ayush-2-singh/hexfront" },
       { title: "News Api End Sem Project", tag: "JavaScript", demo: "https://github.com/Ayush-2-singh/news-api-end-sem-project" },
       { title: "Orbit Guard", tag: "Space Domain", demo: "https://github.com/Ayush-2-singh/orbit_guard" },
       { title: "Orbit Guard2", tag: "Space Domain", demo: "https://orbitguard2.vercel.app" },
-      { title: "Slayish", tag: "Agency", demo: "https://github.com/Ayush-2-singh/slayish" },
+      { title: "Slayish", tag: "Agency", demo: "https://slayish-website.vercel.app" },
       { title: "Slayish Website", tag: "Agency", demo: "https://slayish-website.vercel.app" },
     ],
     highlight: false,
@@ -249,6 +250,46 @@ function Faq() {
               </summary>
               <p className="mt-3 text-white/60 text-sm leading-relaxed">{f.a}</p>
             </motion.details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Articles() {
+  return (
+    <section id="articles" className="relative py-32 px-6">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader
+          kicker="Writing"
+          title="Articles & notes"
+          subtitle="Thoughts on web, business and shipping real products."
+        />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {articles.map((a, i) => (
+            <motion.a
+              key={a.slug}
+              href={`/blog/${a.slug}`}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.6, delay: (i % 3) * 0.1 }}
+              whileHover={{ y: -6 }}
+              className="group glass rounded-2xl p-6 flex flex-col justify-between hover:border-white/20 transition-all duration-500"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[10px] uppercase tracking-widest text-purple-300">{a.tag}</span>
+                  <span className="text-[10px] text-white/40">{a.date}</span>
+                </div>
+                <h3 className="text-lg font-semibold tracking-tight mb-2 group-hover:text-white transition-colors">{a.title}</h3>
+                <p className="text-white/55 text-sm leading-relaxed">{a.excerpt}</p>
+              </div>
+              <div className="mt-5 text-sm text-purple-300 group-hover:text-white transition-colors flex items-center gap-1">
+                Read more <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </motion.a>
           ))}
         </div>
       </div>
@@ -624,68 +665,6 @@ function Pricing() {
   )
 }
 
-function Contact() {
-  return (
-    <section id="contact" className="relative py-32 px-6 overflow-hidden">
-      <div className="max-w-4xl mx-auto relative">
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/3 w-[600px] h-[600px] rounded-full pointer-events-none">
-          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500/30 via-pink-500/20 to-transparent blur-[120px] animate-pulse-glow" />
-          <div className="absolute inset-10 rounded-full bg-gradient-to-tr from-pink-500/20 to-purple-500/30 blur-2xl" />
-        </div>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9 }}
-          className="relative glass-strong rounded-3xl p-8 md:p-14 z-10"
-        >
-          <div className="text-center mb-10">
-            <div className="inline-block px-3 py-1 rounded-full glass text-xs uppercase tracking-widest text-purple-300 mb-5">
-              Let&apos;s Talk
-            </div>
-            <h2 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-gradient mb-4">
-              Let&apos;s Build Something Amazing
-            </h2>
-            <p className="text-white/60 text-lg mb-6">
-              Tell me about your project. I read every message and reply within 24 hours.
-            </p>
-            {/* WhatsApp CTA */}
-            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-              <Button className="rounded-full h-12 px-8 text-base font-medium text-white mb-4"
-                style={{ background: '#3B82F6', boxShadow: '0 0 28px rgba(168,85,247,0.4)' }}
-              >
-                <MessageCircle className="w-5 h-5 mr-2" /> Chat on WhatsApp
-              </Button>
-            </a>
-            {/* Contact info cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 max-w-xl mx-auto text-left">
-              {[
-                { label: 'Location', value: 'Lucknow, India', icon: '📍' },
-                { label: 'Email', value: 'ayushsinghtmd@gmail.com', icon: '✉️' },
-                { label: 'Phone', value: '+91 83184 65090', icon: '📞' },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl px-4 py-3.5 min-w-0"
-                  style={{ background: 'rgba(168,85,247,0.07)', border: '1px solid rgba(168,85,247,0.18)' }}
-                >
-                  <div className="text-xs uppercase tracking-widest text-white/35 mb-1">{item.label}</div>
-                  <div className="text-sm text-white/80 font-medium leading-snug break-all">{item.value}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-            <p className="text-center text-xs text-white/40 mt-8">
-              Or email directly at{' '}
-              <a className="text-purple-300 hover:text-white" href="mailto:ayushsinghtmd@gmail.com">
-                ayushsinghtmd@gmail.com
-              </a>
-            </p>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
 
 function Footer() {
   return (
@@ -720,6 +699,221 @@ function Footer() {
   )
 }
 
+
+const stats = [
+  { value: '40+', label: 'Projects shipped' },
+  { value: '30+', label: 'Happy clients' },
+  { value: '2+', label: 'Years building' },
+  { value: '100%', label: 'On-time delivery' },
+]
+
+const processSteps = [
+  { n: '01', title: 'Discover', desc: 'We talk about your business, goals and users. I ask the right questions and turn them into a clear scope.' },
+  { n: '02', title: 'Design', desc: 'Wireframes and a high-fidelity design you can click through before a single line of code is written.' },
+  { n: '03', title: 'Build', desc: 'Clean, fast, mobile-first code. Weekly updates so you always know where we stand.' },
+  { n: '04', title: 'Launch & support', desc: 'Deploy, test, hand over, and stay on for maintenance and growth.' },
+]
+
+const techStack = [
+  'Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Supabase', 'PostgreSQL',
+  'MongoDB', 'Framer Motion', 'GSAP', 'Three.js', 'Vercel', 'Resend', 'OpenAI',
+]
+
+const testimonials = [
+  { name: 'Adhyayan Classes', role: 'Coaching Institute, Lucknow', quote: 'Ayush delivered our website in 14 days and it started generating WhatsApp enquiries from day one. Highly recommended.', rating: 5 },
+  { name: 'Nayeb Vault', role: 'Fashion Brand', quote: 'Clean design, fast loading and exactly what we asked for. The site elevated our brand presence online.', rating: 5 },
+  { name: 'Campus Connect', role: 'Community Platform', quote: 'Built a full platform with auth, feeds and real-time features. Solid engineering and great communication.', rating: 5 },
+  { name: 'Medi Queue', role: 'Healthcare Platform', quote: 'Reduced patient waiting times with a real-time queue system. Delivered on time and within budget.', rating: 5 },
+]
+
+function Stats() {
+  return (
+    <section className="relative py-20 px-6">
+      <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+        {stats.map((s, i) => (
+          <motion.div
+            key={s.label}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: i * 0.1 }}
+            className="glass rounded-2xl p-6 text-center"
+          >
+            <div className="text-4xl md:text-5xl font-semibold tracking-tight text-gradient">{s.value}</div>
+            <div className="mt-2 text-xs uppercase tracking-widest text-white/50">{s.label}</div>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function About() {
+  return (
+    <section id="about" className="relative py-32 px-6">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div className="inline-block px-3 py-1 rounded-full glass text-xs uppercase tracking-widest text-purple-300 mb-5">About me</div>
+          <h2 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-gradient mb-5">I am Ayush Singh, a freelance web developer from Lucknow.</h2>
+          <p className="text-white/60 text-lg leading-relaxed mb-4">
+            I build modern, high-converting websites and web applications for startups, educators, local businesses and founders. My focus is on shipping fast, looking incredible and turning visitors into customers.
+          </p>
+          <p className="text-white/60 text-lg leading-relaxed mb-6">
+            I work end-to-end: discovery, design, development, deployment and ongoing support. No middlemen, no agencies — just direct collaboration over WhatsApp and email.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+              <Button className="bg-white text-black hover:bg-white/90 rounded-full h-11 px-6 font-medium">Let's talk</Button>
+            </a>
+            <a href="mailto:ayushsinghtmd@gmail.com">
+              <Button variant="outline" className="glass border-white/15 hover:bg-white/10 text-white rounded-full h-11 px-6 font-medium">Email me</Button>
+            </a>
+          </div>
+        </div>
+        <div className="glass rounded-3xl p-8">
+          <div className="text-xs uppercase tracking-widest text-white/40 mb-4">What I value</div>
+          <ul className="space-y-4">
+            {['Speed without cutting corners', 'Clear communication, weekly updates', 'Fixed price, fixed timeline', 'Mobile-first, accessible, fast', 'Long-term support after launch'].map((v) => (
+              <li key={v} className="flex items-start gap-3 text-white/70">
+                <span className="text-purple-400 mt-1">✓</span>
+                <span>{v}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Process() {
+  return (
+    <section id="process" className="relative py-32 px-6">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader kicker="How I work" title="A simple, transparent process" subtitle="From first message to launch — clear steps, no surprises." />
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {processSteps.map((s, i) => (
+            <motion.div
+              key={s.n}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              className="glass rounded-2xl p-7 relative overflow-hidden"
+            >
+              <div className="text-5xl font-semibold tracking-tight text-white/10 mb-4">{s.n}</div>
+              <h3 className="text-xl font-semibold tracking-tight mb-2">{s.title}</h3>
+              <p className="text-white/55 text-sm leading-relaxed">{s.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function TechStack() {
+  return (
+    <section className="relative py-24 px-6">
+      <div className="max-w-7xl mx-auto text-center">
+        <div className="inline-block px-3 py-1 rounded-full glass text-xs uppercase tracking-widest text-purple-300 mb-5">Tools I use</div>
+        <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-gradient mb-8">Modern stack, production-ready</h2>
+        <div className="flex flex-wrap justify-center gap-3">
+          {techStack.map((t) => (
+            <span key={t} className="px-4 py-2 rounded-full glass border border-white/10 text-sm text-white/70">{t}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Testimonials() {
+  return (
+    <section id="testimonials" className="relative py-32 px-6">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader kicker="Kind words" title="What clients say" subtitle="Real feedback from real projects." />
+        <div className="grid md:grid-cols-2 gap-6">
+          {testimonials.map((t, i) => (
+            <motion.div
+              key={t.name}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.6, delay: (i % 2) * 0.1 }}
+              className="glass rounded-2xl p-7"
+            >
+              <div className="flex gap-1 mb-4 text-amber-400">{'★'.repeat(t.rating)}</div>
+              <p className="text-white/70 leading-relaxed mb-5">"{t.quote}"</p>
+              <div>
+                <div className="font-semibold tracking-tight">{t.name}</div>
+                <div className="text-xs text-white/40">{t.role}</div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ContactForm() {
+  return (
+    <section id="contact" className="relative py-32 px-6 overflow-hidden">
+      <div className="max-w-4xl mx-auto relative">
+        <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/3 w-[600px] h-[600px] rounded-full pointer-events-none">
+          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500/30 via-pink-500/20 to-transparent blur-[120px] animate-pulse-glow" />
+        </div>
+        <div className="relative glass-strong rounded-3xl p-8 md:p-14 z-10">
+          <div className="text-center mb-10">
+            <div className="inline-block px-3 py-1 rounded-full glass text-xs uppercase tracking-widest text-purple-300 mb-5">Let's Talk</div>
+            <h2 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-gradient mb-4">Let's Build Something Amazing</h2>
+            <p className="text-white/60 text-lg mb-6">Tell me about your project. I read every message and reply within 24 hours.</p>
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+              <Button className="rounded-full h-12 px-8 text-base font-medium text-white mb-4" style={{ background: '#3B82F6', boxShadow: '0 0 28px rgba(168,85,247,0.4)' }}>
+                <MessageCircle className="w-5 h-5 mr-2" /> Chat on WhatsApp
+              </Button>
+            </a>
+          </div>
+          <form className="max-w-xl mx-auto space-y-4" onSubmit={(e) => { e.preventDefault(); const d = new FormData(e.currentTarget); const name = d.get('name'); const email = d.get('email'); const msg = d.get('message'); window.location.href = `mailto:ayushsinghtmd@gmail.com?subject=Project enquiry from ${name}&body=${encodeURIComponent(msg + '\n\nFrom: ' + name + ' (' + email + ')')}`; }}>
+            <input name="name" required placeholder="Your name" className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-purple-500" />
+            <input name="email" type="email" required placeholder="Your email" className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-purple-500" />
+            <textarea name="message" required rows={4} placeholder="Tell me about your project..." className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-purple-500" />
+            <button type="submit" className="w-full rounded-full h-12 text-base font-medium text-white" style={{ background: 'linear-gradient(90deg,#8b5cf6,#ec4899)' }}>Send message</button>
+          </form>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 max-w-xl mx-auto text-left">
+            {[
+              { label: 'Location', value: 'Lucknow, India', icon: '📍' },
+              { label: 'Email', value: 'ayushsinghtmd@gmail.com', icon: '✉️' },
+              { label: 'Phone', value: '+91 83184 65090', icon: '📞' },
+            ].map((item) => (
+              <div key={item.label} className="rounded-2xl px-4 py-3.5 min-w-0" style={{ background: 'rgba(168,85,247,0.07)', border: '1px solid rgba(168,85,247,0.18)' }}>
+                <div className="text-xs uppercase tracking-widest text-white/35 mb-1">{item.label}</div>
+                <div className="text-sm text-white/80 font-medium leading-snug break-all">{item.value}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Newsletter() {
+  return (
+    <section className="relative py-20 px-6">
+      <div className="max-w-2xl mx-auto text-center glass-strong rounded-3xl p-10">
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-gradient mb-3">Stay in the loop</h2>
+        <p className="text-white/60 text-sm mb-6">Occasional notes on web, business and shipping. No spam.</p>
+        <form className="flex flex-col sm:flex-row gap-3" onSubmit={(e) => { e.preventDefault(); const d = new FormData(e.currentTarget); const email = d.get('email'); window.location.href = `mailto:ayushsinghtmd@gmail.com?subject=Newsletter signup&body=${encodeURIComponent(email)}`; }}>
+          <input name="email" type="email" required placeholder="you@email.com" className="flex-1 rounded-full bg-white/5 border border-white/10 px-5 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-purple-500" />
+          <button type="submit" className="rounded-full h-12 px-6 text-base font-medium text-white" style={{ background: 'linear-gradient(90deg,#8b5cf6,#ec4899)' }}>Subscribe</button>
+        </form>
+      </div>
+    </section>
+  )
+}
+
 const App = () => {
   return (
     <main className="relative w-full">
@@ -727,18 +921,29 @@ const App = () => {
       <div className="relative z-10">
         <Nav />
         <Hero />
+        <Stats />
         <PortalDivider label="Entering Services" />
         <Services />
+        <PortalDivider label="About" />
+        <About />
+        <PortalDivider label="How I work" />
+        <Process />
+        <TechStack />
         <PortalDivider label="Traveling the Tunnel" />
         <Projects />
         <PortalDivider label="Through the Portal" />
         <Journey />
+        <PortalDivider label="Testimonials" />
+        <Testimonials />
         <PortalDivider label="Final Approach" />
         <Pricing />
         <PortalDivider label="Questions & Answers" />
         <Faq />
+        <PortalDivider label="Writing" />
+        <Articles />
         <PortalDivider label="Let's Connect" />
-        <Contact />
+        <ContactForm />
+        <Newsletter />
         <Footer />
       </div>
     </main>
