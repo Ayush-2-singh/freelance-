@@ -99,8 +99,9 @@ const journey = [
 
 const priceRanges = [
   {
-    range: '₹10k – ₹20k',
-    label: 'Local Business & Starter Sites',
+    range: '₹9,999',
+    maintenance: '₹2,000 / month',
+    label: 'Starter / Local Business',
     desc: 'Clean, mobile-first websites for local businesses, shops, libraries and personal brands — everything you need to look professional online.',
     includes: ['Up to 5 pages', 'Mobile-responsive design', 'WhatsApp / contact integration', 'Basic SEO setup', 'Delivered in 7 days'],
     projects: [
@@ -116,8 +117,9 @@ const priceRanges = [
     color: 'from-purple-500 to-violet-400',
   },
   {
-    range: '₹20k – ₹50k',
-    label: 'Coaching Institutes & Growing Businesses',
+    range: '₹24,999',
+    maintenance: '₹5,000 / month',
+    label: 'Coaching / Growing Business',
     desc: 'High-converting websites with custom UI, enquiry forms, WhatsApp integration and CMS — built to turn visitors into admissions and enquiries.',
     includes: ['Up to 15 pages', 'Custom animations & UI', 'Admissions & enquiry forms', 'WhatsApp integration', 'Advanced SEO & performance', 'CMS / admin panel', 'Delivered in 14 days'],
     projects: [
@@ -130,7 +132,8 @@ const priceRanges = [
     color: 'from-purple-500 to-pink-400',
   },
   {
-    range: '₹50k – ₹90k',
+    range: '₹49,999',
+    maintenance: '₹10,000 / month',
     label: 'Platforms & Products',
     desc: 'Full platforms with auth, databases and real-time features — built with modern stacks and scaled for real users.',
     includes: ['Custom backend & database', 'User auth & roles', 'Real-time features', 'Scalable architecture', 'Priority support'],
@@ -143,8 +146,9 @@ const priceRanges = [
     color: 'from-violet-500 to-fuchsia-400',
   },
   {
-    range: '₹1L – ₹3L',
-    label: 'Custom & Heavy Builds',
+    range: '₹99,999',
+    maintenance: '₹20,000 / month',
+    label: 'Custom & Enterprise',
     desc: 'E-commerce, SaaS dashboards, AI integrations and complex products — with dedicated planning and priority support. Priced after a free consultation.',
     includes: ['Unlimited pages', 'E-commerce / payment flow', 'AI feature integration', 'Custom architecture & planning', 'Priority support — 30 days'],
     projects: [],
@@ -459,6 +463,7 @@ function Pricing() {
                 <div>
                   <div className="text-sm uppercase tracking-widest text-white/40 mb-1">{range.label}</div>
                   <div className="text-4xl font-semibold tracking-tight text-gradient">{range.range}</div>
+                  <div className="text-sm text-white/60 mt-1">+ {range.maintenance} maintenance</div>
                 </div>
                 <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
                   <Button
