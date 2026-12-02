@@ -213,6 +213,49 @@ const priceRanges = [
   },
 ]
 
+const faqs = [
+  { q: 'How much does a website cost?', a: 'Projects start at ₹9,999 for starter sites and go up to ₹99,999+ for full platforms. Every quote includes a clear scope and a fixed price — no surprises. Maintenance plans start at ₹2,000/month.' },
+  { q: 'How long does a project take?', a: 'Starter sites ship in ~7 days, growing-business sites in ~14 days, and platforms in 3–6 weeks depending on scope. Timelines are agreed before we start.' },
+  { q: 'Do you provide hosting and domain?', a: 'Yes — I can set up hosting (Vercel/Netlify) and connect your custom domain (.com/.in). Domain registration cost is separate and paid by you.' },
+  { q: 'Can I update the content myself?', a: 'For CMS-enabled projects, yes — you get an admin panel to edit text, images and products. For static sites, I handle updates or train you on the basics.' },
+  { q: 'Do you work with clients outside Lucknow?', a: 'Absolutely. I work remotely with clients across India. All communication happens over WhatsApp, email and video calls.' },
+  { q: 'What is included in maintenance?', a: 'Hosting monitoring, security updates, small content changes, bug fixes and priority support. Bigger feature additions are quoted separately.' },
+  { q: 'How do we get started?', a: 'Send me a WhatsApp message describing your project. I reply within 24 hours with questions, a quote and a timeline. No obligation.' },
+  { q: 'Do you offer a free consultation?', a: 'Yes — the first call to understand your needs is free. You only pay once we agree on scope and price.' },
+]
+
+function Faq() {
+  return (
+    <section id="faq" className="relative py-32 px-6">
+      <div className="max-w-3xl mx-auto">
+        <SectionHeader
+          kicker="Questions & Answers"
+          title="Frequently asked"
+          subtitle="Everything you need to know before we start building."
+        />
+        <div className="space-y-3">
+          {faqs.map((f, i) => (
+            <motion.details
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: i * 0.05 }}
+              className="group glass rounded-2xl px-6 py-4 cursor-pointer"
+            >
+              <summary className="flex items-center justify-between gap-4 list-none font-semibold tracking-tight text-white/90">
+                {f.q}
+                <span className="text-purple-300 text-xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 text-white/60 text-sm leading-relaxed">{f.a}</p>
+            </motion.details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 const WHATSAPP = 'https://wa.me/918318465090'
 
 function Nav() {
@@ -692,6 +735,8 @@ const App = () => {
         <Journey />
         <PortalDivider label="Final Approach" />
         <Pricing />
+        <PortalDivider label="Questions & Answers" />
+        <Faq />
         <PortalDivider label="Let's Connect" />
         <Contact />
         <Footer />
