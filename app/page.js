@@ -47,7 +47,7 @@ const projects = [
   {
     title: "Sri Jwellery",
     tag: "TypeScript",
-    img: "/projects/placeholder.jpg",
+    img: "/projects/srijewellery.jpg",
     desc: "Project built by Ayush Singh \\u2014 sri-jwellery.",
     tech: ["TypeScript"],
     demo: "https://github.com/Ayush-2-singh/sri-jwellery",
@@ -55,7 +55,7 @@ const projects = [
   {
     title: "Recomfee",
     tag: "Furniture Brand",
-    img: "/projects/placeholder.jpg",
+    img: "/projects/recomfee.jpg",
     desc: "Project built by Ayush Singh \\u2014 recomfee.",
     tech: ["TypeScript"],
     demo: "https://recomfee-one-pager.vercel.app",
@@ -63,7 +63,7 @@ const projects = [
   {
     title: "Pal Dairy",
     tag: "Mithai & Cake Boutique",
-    img: "/projects/placeholder.jpg",
+    img: "/projects/paldairy.jpg",
     desc: "Marketing site for a family sweet shop and bakery in Lucknow \u2014 sweets, cakes, hampers, menu and WhatsApp ordering.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind"],
     demo: "https://pal-dairy-eta.vercel.app",
@@ -79,7 +79,7 @@ const projects = [
   {
     title: "Health Stealth",
     tag: "Healthcare",
-    img: "/projects/placeholder.jpg",
+    img: "/projects/hyperstealth.jpg",
     desc: "Project built by Ayush Singh \\u2014 health-stealth-.",
     tech: ["TypeScript"],
     demo: "https://hyper-stealth.vercel.app",
